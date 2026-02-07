@@ -2,47 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Be My Valentine 💕</title>
+  <title>Valentine Question 💖</title>
   <style>
     body {
-      background: linear-gradient(#ffb6c1, #ffc0cb);
+      background: linear-gradient(#ffd1dc, #ffe6f0);
+      font-family: Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      font-family: Arial, sans-serif;
     }
-    .card {
+    .box {
       background: white;
-      padding: 30px;
-      border-radius: 25px;
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 350px;
       text-align: center;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-      max-width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    h2 {
+      margin-bottom: 20px;
     }
     button {
-      padding: 10px 20px;
-      margin: 10px;
-      border: none;
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
       border-radius: 12px;
+      border: none;
       font-size: 16px;
       cursor: pointer;
-    }
-    .yes {
       background: #ff4d6d;
       color: white;
     }
-    .no {
-      background: #ddd;
+    img {
+      margin-top: 15px;
+      width: 100%;
+      border-radius: 15px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Will you be my Valentine? 💖</h1>
-    <p>You make my days sweeter just by being in them 🌸</p>
-    <button class="yes" onclick="alert('YAYYY 💘 I love you!')">Yes 💞</button>
-    <button class="no" onclick="alert('Okay… but you still have my heart 🥹')">No 🙈</button>
+  <div class="box">
+    <h2>
+      This is a very serious multiple-choice question and requires careful thinking 😌  
+      <br><br>
+      Will you be my Valentine?
+    </h2>
+
+    <button onclick="showGif('yes')">Yes 💗</button>
+    <button onclick="showGif('maybe')">Maybe 🤭</button>
+    <button onclick="showGif('hmm')">Hmmm… okayyy 😳</button>
+    <button onclick="showGif('ofcourse')">OF COURSE 😍💍</button>
+
+    <div id="gif"></div>
   </div>
+
+  <script>
+    function showGif(choice) {
+      let gifs = {
+        yes: "https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif",
+        maybe: "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+        hmm: "https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif",
+        ofcourse: "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+      };
+      document.getElementById("gif").innerHTML =
+        `<img src="${gifs[choice]}" alt="gif">`;
+    }
+  </script>
 </body>
 </html>
